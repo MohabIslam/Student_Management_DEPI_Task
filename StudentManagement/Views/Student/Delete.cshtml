@@ -1,0 +1,45 @@
+﻿@model StudentManagement.Models.Student
+
+@{
+    ViewData["Title"] = "Delete Student";
+}
+
+<link href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css" rel="stylesheet" />
+
+<div class="container mt-5">
+    <div class="card shadow-lg p-4 rounded">
+        <h2 class="card-title text-danger">Delete Student</h2>
+        <hr />
+        <div class="alert alert-warning" role="alert">
+            Are you sure you want to delete the following student? This action cannot be undone.
+        </div>
+
+        <dl class="row">
+            <dt class="col-sm-3">Name:</dt>
+            <dd class="col-sm-9">@Model.Name</dd>
+
+            <dt class="col-sm-3">Address:</dt>
+            <dd class="col-sm-9">@Model.Address</dd>
+
+            <dt class="col-sm-3">Grade:</dt>
+            <dd class="col-sm-9">@Model.Grade</dd>
+
+            <dt class="col-sm-3">Class:</dt>
+            <dd class="col-sm-9">@Model.Class</dd>
+        </dl>
+
+        <form asp-action="DeleteConfirmed" method="post">
+            <input type="hidden" asp-for="Id" />
+            <button type="submit" class="btn btn-danger btn-lg mr-2">
+                <i class="fas fa-trash-alt"></i> Delete
+            </button>
+            <a asp-action="Index" class="btn btn-secondary btn-lg">
+                <i class="fas fa-times-circle"></i> Cancel
+            </a>
+        </form>
+    </div>
+</div>
+
+@section Scripts {
+    <script src="https://kit.fontawesome.com/a076d05399.js" crossorigin="anonymous"></script>
+}

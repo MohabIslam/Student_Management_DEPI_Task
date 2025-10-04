@@ -1,0 +1,35 @@
+﻿@model StudentManagement.Models.Student
+@{
+    ViewBag.Title = "Create Student";
+}
+
+<h2>Create Student</h2>
+
+@using (Html.BeginForm())
+{
+    @Html.AntiForgeryToken()
+    <div class="form-group mb-3">
+        @Html.LabelFor(m => m.Name)
+        @Html.TextBoxFor(m => m.Name, new { @class = "form-control" })
+        @Html.ValidationMessageFor(m => m.Name, "", new { @class = "text-danger" })
+    </div>
+    <div class="form-group mb-3">
+        @Html.LabelFor(m => m.Address)
+        @Html.TextBoxFor(m => m.Address, new { @class = "form-control" })
+        @Html.ValidationMessageFor(m => m.Address, "", new { @class = "text-danger" })
+    </div>
+    <div class="form-group mb-3">
+        @Html.LabelFor(m => m.Grade)
+        @Html.TextBoxFor(m => m.Grade, new { @class = "form-control" })
+        @Html.ValidationMessageFor(m => m.Grade, "", new { @class = "text-danger" })
+    </div>
+    <div class="form-group mb-3">
+        @Html.LabelFor(m => m.Class)
+        @Html.TextBoxFor(m => m.Class, new { @class = "form-control" })
+        @Html.ValidationMessageFor(m => m.Class, "", new { @class = "text-danger" })
+    </div>
+
+    <button type="submit" class="btn btn-success">Create</button>
+    <a href="@Url.Action("Index")" class="btn btn-secondary">Back to List</a>
+}
+
